@@ -662,6 +662,7 @@ function renderGrid() {
               <img
                 class="card-photo"
                 src="${escapeHtml(sensor.image)}"
+                data-root-src="${escapeHtml(sensor.image.replace(/^images\//, ""))}"
                 alt="${escapeHtml(sensor.imageAlt)}"
                 loading="lazy"
               >
@@ -830,6 +831,7 @@ function buildDetailMarkup(sensor, filteredList, titleId) {
       <img
         class="detail-photo"
         src="${escapeHtml(sensor.image)}"
+        data-root-src="${escapeHtml(sensor.image.replace(/^images\//, ""))}"
         alt="${escapeHtml(sensor.imageAlt)}"
       >
       <figcaption class="detail-photo-caption">${escapeHtml(sensor.imageCaption)}</figcaption>
@@ -1144,6 +1146,21 @@ desktopMediaQuery.addEventListener("change", () => {
     renderDetailView();
   }
 });
+
+// Fallback if sensor images are hosted in the repository root instead of images/
+document.addEventListener(
+  "error",
+  (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLImageElement)) return;
+    const rootSrc = target.dataset.rootSrc;
+    if (rootSrc && !target.dataset.triedRoot) {
+      target.dataset.triedRoot = "1";
+      target.src = rootSrc;
+    }
+  },
+  true
+);
 
 // Initial Render
 renderGrid();
