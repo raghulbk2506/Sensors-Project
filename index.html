@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECE Sensor Explorer — Guide to Sensors &amp; Tinkercad Projects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to sensor catalog</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-badge">Electronics &amp; Communication Engineering</div>
+      <h1>Sensors in Electronics &amp; Communication Engineering</h1>
+      <p class="intro-text">
+        Sensors are the front-end interface between the physical world and electronic systems.
+        As input <strong>transducers</strong>, they convert physical quantities—such as heat, light,
+        pressure, motion, or humidity—into measurable electrical signals (voltage, current, resistance,
+        or capacitance) that can be conditioned, digitized by an ADC, processed by microcontrollers,
+        and simulated in circuit tools like <strong>Tinkercad Circuits</strong>.
+      </p>
+
+      <div class="signal-chain" aria-label="Typical ECE sensor signal chain">
+        <div class="chain-step">
+          <span class="chain-label">1. Physical Input</span>
+          <span class="chain-detail">Heat, light, force, motion</span>
+        </div>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <div class="chain-step">
+          <span class="chain-label">2. Sensor / Transducer</span>
+          <span class="chain-detail">Electrical property change</span>
+        </div>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <div class="chain-step">
+          <span class="chain-label">3. Signal Conditioning</span>
+          <span class="chain-detail">Divider, bridge, amplifier</span>
+        </div>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <div class="chain-step">
+          <span class="chain-label">4. Arduino / MCU &amp; Sim</span>
+          <span class="chain-detail">Read pins, Serial, Tinkercad</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="tinkercad-workflow-banner" aria-label="How to build these sensor circuits in Tinkercad">
+        <div class="banner-header">
+          <span class="banner-pill">Tinkercad Project Workflow</span>
+          <a
+            class="tinkercad-link"
+            href="https://www.tinkercad.com/circuits"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Tinkercad Circuits ↗
+          </a>
+        </div>
+        <p class="banner-steps">
+          <strong>Build &amp; test in 4 steps:</strong>
+          <span>1. Add an <strong>Arduino Uno R3</strong> + Breadboard</span> ·
+          <span>2. Drag the Tinkercad sensor (or simulator part)</span> ·
+          <span>3. Wire the pins shown in the inspector</span> ·
+          <span>4. Paste the starter sketch into <strong>Code → Text</strong> and click <strong>Start Simulation</strong>.</span>
+        </p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="toolbar-top">
+          <div>
+            <h2 id="catalog-heading">Common ECE Sensors</h2>
+            <p class="toolbar-subtitle">
+              Select any sensor card to inspect its photo, operating principle, Tinkercad wiring guide, and starter Arduino code.
+            </p>
+          </div>
+          <div class="search-box">
+            <label for="sensor-search" class="visually-hidden">Search sensors by name, Tinkercad part, or application</label>
+            <input
+              type="search"
+              id="sensor-search"
+              placeholder="Search (e.g., TMP36, LDR, HC-SR04, I2C)..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="filter-controls">
+          <div class="filter-bar" role="group" aria-label="Filter sensors by domain">
+            <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">All Sensors</button>
+            <button type="button" class="filter-btn" data-category="thermal" aria-pressed="false">Thermal</button>
+            <button type="button" class="filter-btn" data-category="mechanical" aria-pressed="false">Mechanical</button>
+            <button type="button" class="filter-btn" data-category="optical" aria-pressed="false">Optical</button>
+            <button type="button" class="filter-btn" data-category="environmental" aria-pressed="false">Environmental</button>
+            <button type="button" class="filter-btn" data-category="motion" aria-pressed="false">Motion &amp; Proximity</button>
+            <button type="button" class="filter-btn" data-category="electromagnetic" aria-pressed="false">Magnetic &amp; Chemical</button>
+          </div>
+
+          <button
+            type="button"
+            id="tinkercad-native-toggle"
+            class="tinkercad-toggle-btn"
+            aria-pressed="false"
+          >
+            Built-in Tinkercad Parts Only
+          </button>
+        </div>
+
+        <p id="results-status" class="results-status" aria-live="polite"></p>
+      </div>
+
+      <div id="sensor-grid" class="sensor-grid" role="list">
+        <!-- Sensor cards are rendered dynamically by app.js -->
+      </div>
+
+      <div id="empty-results" class="empty-results" hidden>
+        <p>No sensors match your current search or filter.</p>
+        <button type="button" id="reset-filters-btn" class="secondary-btn">Reset filters</button>
+      </div>
+    </section>
+
+    <aside
+      id="detail-panel"
+      class="detail-panel"
+      aria-label="Sensor details inspector"
+      aria-live="polite"
+    >
+      <div id="detail-placeholder" class="detail-placeholder">
+        <div class="placeholder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+          </svg>
+        </div>
+        <h2 id="detail-placeholder-title">Sensor &amp; Project Inspector</h2>
+        <p>
+          Click or press <kbd>Enter</kbd> on any sensor card to inspect its hardware photo,
+          operating principle, Tinkercad Circuits wiring table, and copyable Arduino starter code.
+        </p>
+      </div>
+
+      <div id="detail-content" class="detail-content" hidden>
+        <!-- Selected sensor details rendered here -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile / Tablet Modal Overlay for Detail View -->
+  <div
+    id="detail-modal-backdrop"
+    class="modal-backdrop"
+    hidden
+  >
+    <div
+      id="detail-modal"
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-sensor-title"
+    >
+      <div id="modal-content-host"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        ECE Sensor Explorer — An interactive lab &amp; Tinkercad project reference for ECE students.
+        Use <kbd>Tab</kbd> to navigate, <kbd>Enter</kbd> or <kbd>Space</kbd> to inspect, and <kbd>Esc</kbd> to close details.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
